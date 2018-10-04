@@ -10,7 +10,7 @@ public class Utils
 {
 	private static int	REFERENCE_DATATYPE_SIGNATURE	= 0;
 
-	public static Integer getDisplayTypeSignature()
+	public static int getDisplayTypeSignature()
 	{
 		if (REFERENCE_DATATYPE_SIGNATURE <= 0)
 		{
