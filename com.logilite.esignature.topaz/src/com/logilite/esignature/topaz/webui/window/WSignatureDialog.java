@@ -77,6 +77,8 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 		}
 
 		AEnv.showCenterScreen(this);
+		if(mImage == null)
+			cmd_new();
 	} // WSignatureDialog
 
 	/**
