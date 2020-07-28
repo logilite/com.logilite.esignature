@@ -13,5 +13,7 @@ Require-Bundle: org.adempiere.base;bundle-version="3.1.0",
  org.adempiere.ui.zk;bundle-version="3.1.0",
  org.apache.commons.codec;bundle-version="1.6.0",
  org.adempiere.plugin.utils;bundle-version="3.1.0",
- org.zkoss.zk.library;bundle-version="7.0.7"
+ zul;bundle-version="8.6.0",
+ zcommon;bundle-version="8.6.0",
+ zk;bundle-version="8.6.0"
 Service-Component: OSGI-INF/signatureDisplayTypeFactory.xml,OSGI-INF/signatureEditorFactory.xml
