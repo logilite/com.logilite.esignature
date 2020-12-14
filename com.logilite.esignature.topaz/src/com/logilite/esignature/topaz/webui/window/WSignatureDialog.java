@@ -48,10 +48,32 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 	private ConfirmPanel		confirmPanel		= new ConfirmPanel(true, false, false, false, false, false);
 
 	private MImage				m_mImage			= null;
+	private AImage				m_aImage			= null;
 	private Image				image				= new Image();
 
 	private boolean				cancel				= false;
+	private boolean				isSaveImgRecord		= true;
 
+	public WSignatureDialog(AImage aImage)
+	{
+		super();
+		m_aImage = aImage;
+		isSaveImgRecord = false;
+		init();
+
+		try
+		{
+			image.setContent(m_aImage);
+			image.setStyle("margin: 8px; padding: 1px; width: inherit;  height: inherit;");
+		}
+		catch (Exception e)
+		{
+			log.log(Level.WARNING, "load image", e);
+		}
+
+		AEnv.showCenterScreen(this);
+	} // WSignatureDialog
+	
 	public WSignatureDialog(MImage mImage)
 	{
 		super();
@@ -262,5 +284,17 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 			return m_mImage.getAD_Image_ID();
 		return 0;
 	} // getAD_Image_ID
+	
+	/**
+	 * Get AImage
+	 * 
+	 * @return AImage or null
+	 */
+	public AImage getAImage( )
+	{
+		if (m_aImage != null)
+			return m_aImage;
+		return null;
+	} // getAImage
 
 }
