@@ -48,7 +48,7 @@ public class SignatureImgBox extends Panel implements EventListener <Event>
 		imgContainer.setHeight("80%");
 		imgContainer.setStyle("border: 1px solid;");
 		imgContainer.appendChild(image);
-		appendChild(imgContainer);
+		
 		
 		btnAU = new Button();
 		btnAU.setId("AddUpdate");
@@ -89,8 +89,10 @@ public class SignatureImgBox extends Panel implements EventListener <Event>
 		}
 		btnAU.addEventListener(Events.ON_CLICK, this);
 		btnClear.addEventListener(Events.ON_CLICK, this);
-		appendChild(btnAU);
-		appendChild(btnClear);
+		
+		imgContainer.appendChild(btnAU);
+		imgContainer.appendChild(btnClear);
+		appendChild(imgContainer);
 		
 		initComponents();
 		//this.addEventListener(Events.ON_CLICK, this);
