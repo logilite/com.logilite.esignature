@@ -75,11 +75,9 @@ public class SignatureImgBox extends Panel implements EventListener <Event>
 		}
 		btnAU.addEventListener(Events.ON_CLICK, this);
 		btnClear.addEventListener(Events.ON_CLICK, this);
-		
-		imgContainer.appendChild(btnAU);
-		imgContainer.appendChild(btnClear);
 		appendChild(imgContainer);
-		
+		appendChild(btnAU);
+		appendChild(btnClear);
 		initComponents();
 		//this.addEventListener(Events.ON_CLICK, this);
 	}
@@ -138,7 +136,6 @@ public class SignatureImgBox extends Panel implements EventListener <Event>
 			applyEditButton();
 		else
 			applyNewButton();
-			
 	}
 
 	private void applyNewButton()
@@ -155,6 +152,7 @@ public class SignatureImgBox extends Panel implements EventListener <Event>
 			addimageUrl = ThemeManager.getThemeResource("images/New16.png");
 		}
 		btnAU.setIconSclass(addimageUrl);
+		removeChild(btnClear);
 	}
 
 	private void applyEditButton()
@@ -171,6 +169,8 @@ public class SignatureImgBox extends Panel implements EventListener <Event>
 			addimageUrl = ThemeManager.getThemeResource("images/EditRecord16.png");
 		}
 		btnAU.setIconSclass(addimageUrl);
+		appendChild(btnClear);
+		
 	}
 
 	public AImage getAImage( )
