@@ -59,30 +59,16 @@ public class SignatureImgBox extends Panel implements EventListener <Event>
 		String clearimageUrl;
 		if (ThemeManager.isUseFontIconForImage())
 		{
-			if(isCreateImageRecord) {
-				btnAU.setTooltiptext("New");
-				addimageUrl = "z-icon-New";
-			}
-			else
-			{
-				btnAU.setTooltiptext("Edit");
-				addimageUrl = "z-icon-Edit";
-			}
+			btnAU.setTooltiptext("New");
+			addimageUrl = "z-icon-New";
 			clearimageUrl = "z-icon-Delete";
 			btnAU.setIconSclass(addimageUrl);
 			btnClear.setIconSclass(clearimageUrl);
 		}
 		else
 		{
-			if(isCreateImageRecord) {
-				btnAU.setTooltiptext("New");
-				addimageUrl = ThemeManager.getThemeResource("images/New16.png");
-			}
-			else
-			{
-				btnAU.setTooltiptext("Edit");
-				addimageUrl = ThemeManager.getThemeResource("images/EditRecord16.png");
-			}
+			btnAU.setTooltiptext("New");
+			addimageUrl = ThemeManager.getThemeResource("images/New16.png");
 			clearimageUrl = ThemeManager.getThemeResource("images/Delete16.png");
 			btnAU.setImage(addimageUrl);
 			btnClear.setImage(clearimageUrl);
@@ -148,6 +134,43 @@ public class SignatureImgBox extends Panel implements EventListener <Event>
 	public void setContent(AImage aImage)
 	{
 		image.setContent(aImage);
+		if (aImage != null)
+			applyEditButton();
+		else
+			applyNewButton();
+			
+	}
+
+	private void applyNewButton()
+	{
+		String addimageUrl;
+		if (ThemeManager.isUseFontIconForImage())
+		{
+			btnAU.setTooltiptext("New");
+			addimageUrl = "z-icon-New";
+		}
+		else
+		{
+			btnAU.setTooltiptext("Edit");
+			addimageUrl = ThemeManager.getThemeResource("images/New16.png");
+		}
+		btnAU.setIconSclass(addimageUrl);
+	}
+
+	private void applyEditButton()
+	{
+		String addimageUrl;
+		if (ThemeManager.isUseFontIconForImage())
+		{
+			btnAU.setTooltiptext("Edit");
+			addimageUrl = "z-icon-Edit";
+		}
+		else
+		{
+			btnAU.setTooltiptext("Edit");
+			addimageUrl = ThemeManager.getThemeResource("images/EditRecord16.png");
+		}
+		btnAU.setIconSclass(addimageUrl);
 	}
 
 	public AImage getAImage( )
