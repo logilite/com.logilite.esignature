@@ -238,6 +238,7 @@ public class SignatureImgBox extends Panel implements EventListener <Event>
 			AImage img = null;
 			image.setContent(img);
 			mImage = null;
+			Events.sendEvent(Events.ON_CHANGE, image, null);
 		}
 	}
 }
