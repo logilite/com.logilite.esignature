@@ -118,16 +118,28 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 
 		Script jsSignTopazPad = new Script();
 		Script jsSignApp = new Script();
+		Script jsTopazSignApp = new Script();
+		Script jsDrawingSignApp = new Script();
+		Script jsSignPad = new Script();
 		try
 		{
 			URL url1 = Utils.getJSResource("signature_app.js");
 			URL url2 = Utils.getJSResource("SignWebTablet.js");
+			URL url3 = Utils.getJSResource("drawing_signature_app.js");
+			URL url4 = Utils.getJSResource("topaz_signature_app.js");
+			URL url5 = Utils.getJSResource("signature_pad.min.js");
 
 			byte[] byte1 = Files.readAll(url1.openStream());
 			byte[] byte2 = Files.readAll(url2.openStream());
+			byte[] byte3 = Files.readAll(url3.openStream());
+			byte[] byte4 = Files.readAll(url4.openStream());
+			byte[] byte5 = Files.readAll(url5.openStream());
 
 			jsSignApp.setContent(new String(byte1));
 			jsSignTopazPad.setContent(new String(byte2));
+			jsDrawingSignApp.setContent(new String(byte3));
+			jsTopazSignApp.setContent(new String(byte4));
+			jsSignPad.setContent(new String(byte5));
 		}
 		catch (IOException e)
 		{
@@ -136,6 +148,9 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 		}
 
 		this.appendChild(jsSignApp);
+		this.appendChild(jsDrawingSignApp);
+		this.appendChild(jsTopazSignApp);
+		this.appendChild(jsSignPad);
 		this.appendChild(jsSignTopazPad);
 
 		mainLayout.setParent(this);
