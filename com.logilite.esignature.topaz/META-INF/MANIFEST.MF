@@ -17,3 +17,4 @@ Require-Bundle: org.adempiere.base;bundle-version="3.1.0",
  zcommon;bundle-version="8.6.0",
  zk;bundle-version="8.6.0"
 Service-Component: OSGI-INF/signatureDisplayTypeFactory.xml,OSGI-INF/signatureEditorFactory.xml
+Export-Package: com.logilite.esignature.topaz.webui.component
