@@ -64,7 +64,7 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 		try
 		{
 			image.setContent(m_aImage);
-			image.setStyle("margin: 8px; padding: 1px; width: inherit;  height: inherit;");
+			image.setStyle("margin: 8px; padding: 1px;");
 		}
 		catch (Exception e)
 		{
@@ -72,8 +72,11 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 		}
 
 		AEnv.showCenterScreen(this);
+
+		if (m_aImage == null)
+			Events.postEvent(confirmPanel.getButton(ConfirmPanel.A_NEW), new Event(Events.ON_CLICK, confirmPanel.getButton(ConfirmPanel.A_NEW)));
 	} // WSignatureDialog
-	
+
 	public WSignatureDialog(MImage mImage)
 	{
 		super();
@@ -99,8 +102,9 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 		}
 
 		AEnv.showCenterScreen(this);
-		if(mImage == null)
-			cmd_new();
+
+		if (mImage == null)
+			Events.postEvent(confirmPanel.getButton(ConfirmPanel.A_NEW), new Event(Events.ON_CLICK, confirmPanel.getButton(ConfirmPanel.A_NEW)));
 	} // WSignatureDialog
 
 	/**
@@ -118,27 +122,27 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 
 		Script jsSignTopazPad = new Script();
 		Script jsSignApp = new Script();
-		//Script jsTopazSignApp = new Script();
-		//Script jsDrawingSignApp = new Script();
+		// Script jsTopazSignApp = new Script();
+		// Script jsDrawingSignApp = new Script();
 		Script jsSignPad = new Script();
 		try
 		{
 			URL url1 = Utils.getJSResource("signature_app.js");
 			URL url2 = Utils.getJSResource("SignWebTablet.js");
-			//URL url3 = Utils.getJSResource("drawing_signature_app.js");
-			//URL url4 = Utils.getJSResource("topaz_signature_app.js");
+			// URL url3 = Utils.getJSResource("drawing_signature_app.js");
+			// URL url4 = Utils.getJSResource("topaz_signature_app.js");
 			URL url5 = Utils.getJSResource("signature_pad.min.js");
 
 			byte[] byte1 = Files.readAll(url1.openStream());
 			byte[] byte2 = Files.readAll(url2.openStream());
-			//byte[] byte3 = Files.readAll(url3.openStream());
-			//byte[] byte4 = Files.readAll(url4.openStream());
+			// byte[] byte3 = Files.readAll(url3.openStream());
+			// byte[] byte4 = Files.readAll(url4.openStream());
 			byte[] byte5 = Files.readAll(url5.openStream());
 
 			jsSignApp.setContent(new String(byte1));
 			jsSignTopazPad.setContent(new String(byte2));
-			//jsDrawingSignApp.setContent(new String(byte3));
-			//jsTopazSignApp.setContent(new String(byte4));
+			// jsDrawingSignApp.setContent(new String(byte3));
+			// jsTopazSignApp.setContent(new String(byte4));
 			jsSignPad.setContent(new String(byte5));
 		}
 		catch (IOException e)
@@ -147,9 +151,8 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 			throw new AdempiereException("Issue while reading JS file.", e);
 		}
 
-		
-		//this.appendChild(jsDrawingSignApp);
-		//this.appendChild(jsTopazSignApp);
+		// this.appendChild(jsDrawingSignApp);
+		// this.appendChild(jsTopazSignApp);
 		this.appendChild(jsSignPad);
 		this.appendChild(jsSignTopazPad);
 		this.appendChild(jsSignApp);
@@ -208,10 +211,10 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 	 */
 	private void cmd_new()
 	{
-		Clients.evalJavaScript("signatureApp.initSignaturePad('" + image.getUuid() + "', '" + center.getUuid() + "', '"
-				+ this.getUuid() + "', '" + confirmPanel.getButton(ConfirmPanel.A_DELETE).getUuid() + "', '"
-				+ confirmPanel.getButton(ConfirmPanel.A_OK).getUuid() + "', '"
-				+ confirmPanel.getButton(ConfirmPanel.A_CANCEL).getUuid() + "')");
+		Clients.evalJavaScript(	"signatureApp.initSignaturePad('"	+ image.getUuid() + "', '" + center.getUuid() + "', '"
+								+ this.getUuid() + "', '" + confirmPanel.getButton(ConfirmPanel.A_DELETE).getUuid() + "', '"
+								+ confirmPanel.getButton(ConfirmPanel.A_OK).getUuid() + "', '"
+								+ confirmPanel.getButton(ConfirmPanel.A_CANCEL).getUuid() + "')");
 
 		confirmPanel.getButton(ConfirmPanel.A_NEW).setVisible(false);
 		confirmPanel.getButton(ConfirmPanel.A_DELETE).setVisible(true);
@@ -259,23 +262,41 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 		image.setContent(aimg);
 
 		// Save info
-		if (m_mImage == null)
-			m_mImage = MImage.get(Env.getCtx(), 0);
-		m_mImage.setName("Signature");
-		m_mImage.setImageURL("Signature");
-		if (image.getContent() != null)
-			m_mImage.setBinaryData(image.getContent().getByteData());
-		else
-			m_mImage.setBinaryData(null);
+		if (isSaveImgRecord)
+		{
+			if (m_mImage == null)
+				m_mImage = MImage.get(Env.getCtx(), 0);
+			m_mImage.setName("Signature");
+			m_mImage.setImageURL("Signature");
+			if (image.getContent() != null)
+				m_mImage.setBinaryData(image.getContent().getByteData());
+			else
+				m_mImage.setBinaryData(null);
 
-		if (image.getContent() != null)
-		{
-			m_mImage.saveEx();
+			if (image.getContent() != null)
+			{
+				m_mImage.saveEx();
+			}
+			else if (m_mImage != null && m_mImage.getAD_Image_ID() > 0)
+			{
+				m_mImage.deleteEx(true);
+				m_mImage = null;
+			}
 		}
-		else if (m_mImage != null && m_mImage.getAD_Image_ID() > 0)
+		else
 		{
-			m_mImage.deleteEx(true);
-			m_mImage = null;
+			m_aImage = null;
+			if (image.getContent() != null)
+			{
+				try
+				{
+					m_aImage = new AImage("Signature", image.getContent().getByteData());
+				}
+				catch (Exception ex)
+				{
+					log.log(Level.WARNING, "load image", ex);
+				}
+			}
 		}
 
 		detach();
@@ -300,13 +321,13 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 			return m_mImage.getAD_Image_ID();
 		return 0;
 	} // getAD_Image_ID
-	
+
 	/**
 	 * Get AImage
 	 * 
 	 * @return AImage or null
 	 */
-	public AImage getAImage( )
+	public AImage getAImage()
 	{
 		if (m_aImage != null)
 			return m_aImage;

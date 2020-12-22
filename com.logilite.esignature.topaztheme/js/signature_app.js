@@ -12,11 +12,11 @@ function SignatureApp() {
 
 	this.initSignaturePad = initSignaturePad;
 	this.trimCanvas = trimCanvas;
-	
+
 	// create a Signature Pad
 	function initSignaturePad(imgID, parentID, currFormID, resetBtnID,
 			saveBtnID, cancelBtnID) {
-		
+
 		var currForm = document.getElementById(currFormID);
 		var saveBtn = document.getElementById(saveBtnID);
 		var resetBtn = document.getElementById(resetBtnID);
@@ -32,8 +32,6 @@ function SignatureApp() {
 		canvas.style = 'margin: 8px; padding: 1px; background: #f1f1f1; border: 1px solid #000; border-radius: 5px;';
 		imagePanel.parentNode.insertBefore(canvas, imagePanel);
 
-		
-		
 		// Adjust canvas coordinate space taking into account pixel ratio,
 		// to make it look crisp on mobile devices. This also causes canvas
 		// to be cleared.
@@ -42,7 +40,8 @@ function SignatureApp() {
 			// some browsers report devicePixelRatio as less than 1 and only
 			// part of the canvas is cleared then.
 
-			// TODO Signature is resize based on the ratio value, implement code to resize based on the canvas form size.
+			// TODO Signature is resize based on the ratio value, implement code
+			// to resize based on the canvas form size.
 			// var ratio = Math.max(window.devicePixelRatio || 1, 1);
 			const sdata = signaturePad.toDataURL('image/png');
 			canvas.width = (currForm.offsetWidth - 25);
@@ -55,26 +54,34 @@ function SignatureApp() {
 			backgroundColor : 'rgba(255, 255, 255, 255)',
 			penColor : 'rgb(0, 0, 0)'
 		});
-		
+
 		resizeCanvas();
 
 		var tmr;
-		var ctx = canvas.getContext('2d');
-		SetTabletState(0, tmr);
-		SetJustifyMode(0);
-		SetDisplayPenWidth(8);
-		SetEncryptionMode(2);
-		SetKeyString("00000000000000"); 
-		SetSigCompressionMode(1);
-		ClearTablet();
-		if (tmr == null) {
-			tmr = SetTabletState(1, ctx, 50);
-		} else {
+		var isSignWebTabletEnable = true;
+
+		try {
 			SetTabletState(0, tmr);
-			tmr = null;
-			tmr = SetTabletState(1, ctx, 50);
+			SetJustifyMode(0);
+			SetDisplayPenWidth(8);
+			SetEncryptionMode(2);
+			SetKeyString("00000000000000");
+			SetSigCompressionMode(1);
+			ClearTablet();
+
+			var ctx = canvas.getContext('2d');
+			if (tmr == null) {
+				tmr = SetTabletState(1, ctx, 50);
+			} else {
+				SetTabletState(0, tmr);
+				tmr = null;
+				tmr = SetTabletState(1, ctx, 50);
+			}
+		} catch (err) {
+			console.log('Error sign in tablet ' + err.name);
+			isSignWebTabletEnable = false;
 		}
-		
+
 		// Save Signature as PNG image
 		saveBtn.addEventListener('click', function(event) {
 			var cnvs = trimCanvas(signaturePad._canvas);
@@ -85,14 +92,19 @@ function SignatureApp() {
 			var widget = zk.Widget.$(currFormID);
 			var event = new zk.Event(widget, 'onSignatureEvent', { data : [ imgData ] }, {toServer : true});
 			zAu.send(event);
-			ClearTablet();
-			SetTabletState(0, tmr);
+
+			if (isSignWebTabletEnable) {
+				closingSigWeb();
+			}
 		});
 
 		// Clear signature data
 		resetBtn.addEventListener('click', function(event) {
 			signaturePad.clear();
-			ClearTablet();
+
+			if (isSignWebTabletEnable) {
+				ClearTablet();
+			}
 		});
 
 		// Remove registered event on signature pad
@@ -100,11 +112,14 @@ function SignatureApp() {
 			if (signaturePad != undefined)
 				signaturePad.off();
 			signaturePad = undefined;
-			ClearTablet();
-			SetTabletState(0, tmr);
+
+			if (isSignWebTabletEnable) {
+				closingSigWeb();
+			}
 		});
-	
+
 	}
+
 	// trim the canvas before the save sign image
 	function trimCanvas(canvas) {
 		var context = canvas.getContext('2d')
