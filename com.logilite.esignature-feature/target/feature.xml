@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.logilite.dms.feature"
+      label="dms-feature"
+      version="7.1.0.202011200440"
+      provider-name="LOGILITE">
+
+   <description url="http://www.example.com/description">
+      [Enter Feature Description here.]
+   </description>
+
+   <copyright url="http://www.example.com/copyright">
+      [Enter Copyright Description here.]
+   </copyright>
+
+   <license url="http://www.example.com/license">
+      [Enter License Description here.]
+   </license>
+
+   <requires>
+      <import plugin="org.adempiere.plugin.utils" version="3.1.0" match="greaterOrEqual"/>
+      <import plugin="org.adempiere.base" version="3.1.0" match="greaterOrEqual"/>
+      <import plugin="org.adempiere.ui.zk" version="3.1.0" match="greaterOrEqual"/>
+      <import plugin="org.adempiere.ui" version="3.1.0" match="greaterOrEqual"/>
+      <import plugin="org.apache.commons.net"/>
+      <import plugin="org.eclipse.osgi" version="3.10.2" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.osgi.services" version="3.4.0" match="greaterOrEqual"/>
+      <import plugin="com.logilite.search" version="1.0.2" match="greaterOrEqual"/>
+      <import plugin="zhtml" version="8.0.1" match="greaterOrEqual"/>
+      <import plugin="zel" version="8.0.1" match="greaterOrEqual"/>
+      <import plugin="zk" version="8.0.1" match="greaterOrEqual"/>
+      <import plugin="zul" version="8.0.1" match="greaterOrEqual"/>
+      <import plugin="org.apache.commons.io"/>
+      <import plugin="zcommon"/>
+   </requires>
+
+   <plugin
+         id="org.idempiere.dms"
+         download-size="33355"
+         install-size="41525"
+         version="7.1.0.202011200440"
+         unpack="false"/>
+
+   <plugin
+         id="com.logilite.search"
+         download-size="21"
+         install-size="26"
+         version="7.1.0.202011200440"
+         unpack="false"/>
+
+   <plugin
+         id="com.logilite.dmstheme"
+         download-size="29"
+         install-size="23"
+         version="7.1.0.202011200440"
+         fragment="true"
+         unpack="false"/>
+
+   <plugin
+         id="com.logilite.search.solr"
+         download-size="58927"
+         install-size="66156"
+         version="7.1.0.202011200440"
+         unpack="false"/>
+
+   <plugin
+         id="com.logilite.dms.storageprovider"
+         download-size="18"
+         install-size="26"
+         version="7.1.0.202011200440"
+         unpack="false"/>
+
+</feature>

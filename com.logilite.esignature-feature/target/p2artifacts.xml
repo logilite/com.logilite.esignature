@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?artifactRepository version='1.1.0'?>
+<artifacts size='1'>
+  <artifact classifier='org.eclipse.update.feature' id='com.logilite.dms.feature' version='7.1.0.202011200440'>
+    <properties size='6'>
+      <property name='artifact.size' value='2802'/>
+      <property name='download.size' value='2802'/>
+      <property name='maven-groupId' value='com.logilite.dms'/>
+      <property name='maven-artifactId' value='com.logilite.dms.feature'/>
+      <property name='maven-version' value='7.1.0-SNAPSHOT'/>
+      <property name='download.contentType' value='application/zip'/>
+    </properties>
+  </artifact>
+</artifacts>
