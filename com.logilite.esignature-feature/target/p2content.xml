@@ -1,41 +1,32 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <units size='2'>
-  <unit id='com.logilite.dms.feature.feature.group' version='7.1.0.202011200440' singleton='false'>
-    <update id='com.logilite.dms.feature.feature.group' range='[0.0.0,7.1.0.202011200440)' severity='0'/>
+  <unit id='com.logilite.esignature.feature.feature.group' version='7.1.0.202012230326' singleton='false'>
+    <update id='com.logilite.esignature.feature.feature.group' range='[0.0.0,7.1.0.202012230326)' severity='0'/>
     <properties size='8'>
-      <property name='org.eclipse.equinox.p2.name' value='dms-feature'/>
+      <property name='org.eclipse.equinox.p2.name' value='esignature-feature'/>
       <property name='org.eclipse.equinox.p2.description' value='[Enter Feature Description here.]'/>
       <property name='org.eclipse.equinox.p2.description.url' value='http://www.example.com/description'/>
       <property name='org.eclipse.equinox.p2.provider' value='LOGILITE'/>
       <property name='org.eclipse.equinox.p2.type.group' value='true'/>
-      <property name='maven-groupId' value='com.logilite.dms'/>
-      <property name='maven-artifactId' value='com.logilite.dms.feature'/>
+      <property name='maven-groupId' value='com.logilite.esignature'/>
+      <property name='maven-artifactId' value='com.logilite.esignature.feature'/>
       <property name='maven-version' value='7.1.0-SNAPSHOT'/>
     </properties>
     <provides size='1'>
-      <provided namespace='org.eclipse.equinox.p2.iu' name='com.logilite.dms.feature.feature.group' version='7.1.0.202011200440'/>
+      <provided namespace='org.eclipse.equinox.p2.iu' name='com.logilite.esignature.feature.feature.group' version='7.1.0.202012230326'/>
     </provides>
-    <requires size='20'>
-      <required namespace='org.eclipse.equinox.p2.iu' name='org.adempiere.plugin.utils' range='3.1.0'/>
+    <requires size='11'>
       <required namespace='org.eclipse.equinox.p2.iu' name='org.adempiere.base' range='3.1.0'/>
       <required namespace='org.eclipse.equinox.p2.iu' name='org.adempiere.ui.zk' range='3.1.0'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='org.adempiere.ui' range='3.1.0'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='org.apache.commons.net' range='0.0.0'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='org.eclipse.osgi' range='3.10.2'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='org.eclipse.osgi.services' range='3.4.0'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='com.logilite.search' range='1.0.2'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='zhtml' range='8.0.1'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='zel' range='8.0.1'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='zk' range='8.0.1'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='zul' range='8.0.1'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='org.apache.commons.io' range='0.0.0'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='zcommon' range='0.0.0'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='org.idempiere.dms' range='[7.1.0.202011200440,7.1.0.202011200440]'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='com.logilite.search' range='[7.1.0.202011200440,7.1.0.202011200440]'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='com.logilite.dmstheme' range='[7.1.0.202011200440,7.1.0.202011200440]'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='com.logilite.search.solr' range='[7.1.0.202011200440,7.1.0.202011200440]'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='com.logilite.dms.storageprovider' range='[7.1.0.202011200440,7.1.0.202011200440]'/>
-      <required namespace='org.eclipse.equinox.p2.iu' name='com.logilite.dms.feature.feature.jar' range='[7.1.0.202011200440,7.1.0.202011200440]'>
+      <required namespace='org.eclipse.equinox.p2.iu' name='org.apache.commons.codec' range='1.6.0'/>
+      <required namespace='org.eclipse.equinox.p2.iu' name='org.adempiere.plugin.utils' range='3.1.0'/>
+      <required namespace='org.eclipse.equinox.p2.iu' name='zul' range='8.6.0'/>
+      <required namespace='org.eclipse.equinox.p2.iu' name='zcommon' range='8.6.0'/>
+      <required namespace='org.eclipse.equinox.p2.iu' name='zk' range='8.6.0'/>
+      <required namespace='org.eclipse.equinox.p2.iu' name='org.eclipse.osgi' range='0.0.0'/>
+      <required namespace='org.eclipse.equinox.p2.iu' name='com.logilite.esignature.topaz' range='[7.1.0.202012230326,7.1.0.202012230326]'/>
+      <required namespace='org.eclipse.equinox.p2.iu' name='com.logilite.esignature.topaztheme' range='[7.1.0.202012230326,7.1.0.202012230326]'/>
+      <required namespace='org.eclipse.equinox.p2.iu' name='com.logilite.esignature.feature.feature.jar' range='[7.1.0.202012230326,7.1.0.202012230326]'>
         <filter>
           (org.eclipse.update.install.features=true)
         </filter>
@@ -51,26 +42,26 @@
       [Enter Copyright Description here.]
     </copyright>
   </unit>
-  <unit id='com.logilite.dms.feature.feature.jar' version='7.1.0.202011200440'>
+  <unit id='com.logilite.esignature.feature.feature.jar' version='7.1.0.202012230326'>
     <properties size='7'>
-      <property name='org.eclipse.equinox.p2.name' value='dms-feature'/>
+      <property name='org.eclipse.equinox.p2.name' value='esignature-feature'/>
       <property name='org.eclipse.equinox.p2.description' value='[Enter Feature Description here.]'/>
       <property name='org.eclipse.equinox.p2.description.url' value='http://www.example.com/description'/>
       <property name='org.eclipse.equinox.p2.provider' value='LOGILITE'/>
-      <property name='maven-groupId' value='com.logilite.dms'/>
-      <property name='maven-artifactId' value='com.logilite.dms.feature'/>
+      <property name='maven-groupId' value='com.logilite.esignature'/>
+      <property name='maven-artifactId' value='com.logilite.esignature.feature'/>
       <property name='maven-version' value='7.1.0-SNAPSHOT'/>
     </properties>
     <provides size='3'>
-      <provided namespace='org.eclipse.equinox.p2.iu' name='com.logilite.dms.feature.feature.jar' version='7.1.0.202011200440'/>
+      <provided namespace='org.eclipse.equinox.p2.iu' name='com.logilite.esignature.feature.feature.jar' version='7.1.0.202012230326'/>
       <provided namespace='org.eclipse.equinox.p2.eclipse.type' name='feature' version='1.0.0'/>
-      <provided namespace='org.eclipse.update.feature' name='com.logilite.dms.feature' version='7.1.0.202011200440'/>
+      <provided namespace='org.eclipse.update.feature' name='com.logilite.esignature.feature' version='7.1.0.202012230326'/>
     </provides>
     <filter>
       (org.eclipse.update.install.features=true)
     </filter>
     <artifacts size='1'>
-      <artifact classifier='org.eclipse.update.feature' id='com.logilite.dms.feature' version='7.1.0.202011200440'/>
+      <artifact classifier='org.eclipse.update.feature' id='com.logilite.esignature.feature' version='7.1.0.202012230326'/>
     </artifacts>
     <touchpoint id='org.eclipse.equinox.p2.osgi' version='1.0.0'/>
     <touchpointData size='1'>

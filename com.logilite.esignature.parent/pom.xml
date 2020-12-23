@@ -5,12 +5,12 @@
   <version>7.1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <properties>
-    <local.maven>${user.home}/.m2</local.maven>
+    <local.maven>C:/Users/DP/.m2</local.maven>
     <jenkins.idempiere>http://jenkins.logilite.com/job/logiliteERP_7_1/ws/org.idempiere.p2/target/repository/</jenkins.idempiere>
     <tycho.extras.version>${tycho.version}</tycho.extras.version>
     <maven.dependency.version>3.1.1</maven.dependency.version>
     <local.idempiere>jar:file:///${local.maven}/repository/org/idempiere/org.idempiere.p2/7.1.0-SNAPSHOT/org.idempiere.p2-7.1.0-SNAPSHOT.zip!/</local.idempiere>
-    <idempiere.repo>${jenkins.idempiere}</idempiere.repo>
+    <idempiere.repo>${local.idempiere}</idempiere.repo>
     <download.maven.version>1.4.1</download.maven.version>
     <tycho.version>1.5.0</tycho.version>
     <idempiere.repo-id>iDempiere71</idempiere.repo-id>
