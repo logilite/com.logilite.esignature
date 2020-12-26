@@ -2,6 +2,7 @@ package com.logilite.esignature.topaz.webui.editor;
 
 import java.util.logging.Level;
 
+import org.adempiere.webui.editor.IEditorConfiguration;
 import org.adempiere.webui.editor.WEditor;
 import org.adempiere.webui.editor.WImageEditor;
 import org.adempiere.webui.event.ValueChangeEvent;
@@ -32,9 +33,9 @@ public class WSignatureEditor extends WEditor
 	private boolean					m_mandatory;
 	private boolean					readwrite;
 
-	public WSignatureEditor(GridField gridField)
+	public WSignatureEditor(GridField gridField, boolean tableEditor, IEditorConfiguration editorConfiguration)
 	{
-		super(new SignatureImgBox(true), gridField);
+		super(new SignatureImgBox(true), gridField, tableEditor, editorConfiguration);
 		init();
 	}
 
