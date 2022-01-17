@@ -1,8 +1,16 @@
 package com.logilite.esignature.topaz.webui.window;
 
+import java.awt.image.BufferedImage;
+import java.awt.image.ColorModel;
+import java.awt.image.WritableRaster;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URL;
 import java.util.logging.Level;
+
+import javax.imageio.ImageIO;
 
 import org.adempiere.exceptions.AdempiereException;
 import org.adempiere.webui.apps.AEnv;
@@ -251,7 +259,7 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 			{
 				String encodingPrefix = "base64,";
 				int contentStartIndex = imgData.indexOf(encodingPrefix) + encodingPrefix.length();
-				aimg = new AImage("Sign.png", Base64.decodeBase64((imgData.substring(contentStartIndex)).getBytes()));
+				aimg = new AImage("Sign.png", trim(Base64.decodeBase64((imgData.substring(contentStartIndex)).getBytes())));
 			}
 			catch (IOException ex)
 			{
@@ -334,4 +342,57 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 		return null;
 	} // getAImage
 
+	public byte[] trim(byte[] bytes)
+	{
+		try
+		{
+			BufferedImage image = toBufferedImage(bytes);
+			int x1 = Integer.MAX_VALUE, y1 = Integer.MAX_VALUE, x2 = 0, y2 = 0;
+			for (int x = 0; x < image.getWidth(); x++)
+			{
+				for (int y = 0; y < image.getHeight(); y++)
+				{
+					int argb = image.getRGB(x, y);
+					if (argb != -1)
+					{
+						x1 = Math.min(x1, x);
+						y1 = Math.min(y1, y);
+						x2 = Math.max(x2, x);
+						y2 = Math.max(y2, y);
+					}
+				}
+			}
+			WritableRaster r = image.getRaster();
+			ColorModel cm = image.getColorModel();
+			r = r.createWritableChild(x1, y1, x2 - x1, y2 - y1, 0, 0, null);
+			BufferedImage bi = new BufferedImage(cm, r, cm.isAlphaPremultiplied(), null);
+			return toByteArray(bi, "png");
+		}
+		catch (Exception e)
+		{
+			log.log(Level.SEVERE, "something wrong to trim image", e);
+		}
+		return bytes;
+	}   
+
+	// convert BufferedImage to byte[]
+	public byte[] toByteArray(BufferedImage bi, String format) throws IOException
+	{
+
+		ByteArrayOutputStream baos = new ByteArrayOutputStream();
+		ImageIO.write(bi, format, baos);
+		byte[] bytes = baos.toByteArray();
+		return bytes;
+
+	}
+
+	// convert byte[] to BufferedImage
+	public BufferedImage toBufferedImage(byte[] bytes) throws IOException
+	{
+
+		InputStream is = new ByteArrayInputStream(bytes);
+		BufferedImage bi = ImageIO.read(is);
+		return bi;
+
+	}	
 }
