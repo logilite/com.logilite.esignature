@@ -274,6 +274,9 @@ public class WSignatureDialog extends Window implements EventListener<Event>
 		{
 			if (m_mImage == null)
 				m_mImage = MImage.get(Env.getCtx(), 0);
+			else
+				m_mImage = MImage.getCopy(Env.getCtx(), m_mImage.getAD_Image_ID(), m_mImage.get_TrxName());
+
 			m_mImage.setName("Signature");
 			m_mImage.setImageURL("Signature");
 			if (image.getContent() != null)
