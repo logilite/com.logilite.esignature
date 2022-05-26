@@ -2,7 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Topaz
 Bundle-SymbolicName: com.logilite.esignature.topaz;singleton:=true
-Bundle-Version: 1.0.1.qualifier
+Bundle-Version: 5.1.1.qualifier
 Bundle-Activator: org.adempiere.plugin.utils.Incremental2PackActivator
 Bundle-Vendor: LOGILITE
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
@@ -13,5 +13,9 @@ Require-Bundle: org.adempiere.base;bundle-version="3.1.0",
  org.adempiere.ui.zk;bundle-version="3.1.0",
  org.apache.commons.codec;bundle-version="1.6.0",
  org.adempiere.plugin.utils;bundle-version="3.1.0",
- org.zkoss.zk.library;bundle-version="7.0.7"
+ zul;bundle-version="8.0.2",
+ zcommon;bundle-version="8.0.2",
+ zk;bundle-version="8.0.2
 Service-Component: OSGI-INF/signatureDisplayTypeFactory.xml,OSGI-INF/signatureEditorFactory.xml
+Export-Package: com.logilite.esignature.topaz.webui.component,
+ com.logilite.esignature.topaz.webui.window
