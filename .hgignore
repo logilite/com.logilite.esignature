@@ -1,2 +1,3 @@
 syntax: glob
 com.logilite.esignature.topaz/bin
+com.logilite.esignature.dms/bin/*
