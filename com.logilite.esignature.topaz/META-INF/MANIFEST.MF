@@ -9,13 +9,13 @@ Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Automatic-Module-Name: com.logilite.esignature.topaz
 Import-Package: org.osgi.framework;version="1.3.0"
 Bundle-ActivationPolicy: lazy
-Require-Bundle: org.adempiere.base;bundle-version="3.1.0",
- org.adempiere.ui.zk;bundle-version="3.1.0",
+Require-Bundle: org.adempiere.base;bundle-version="[7.1.0,8.0.0)",
+ org.adempiere.ui.zk;bundle-version="[7.1.0,8.0.0]",
  org.apache.commons.codec;bundle-version="1.6.0",
- org.adempiere.plugin.utils;bundle-version="3.1.0",
+ org.adempiere.plugin.utils;bundle-version="[7.1.0,8.0.0]",
  zul;bundle-version="8.6.0",
  zcommon;bundle-version="8.6.0",
  zk;bundle-version="8.6.0"
-Service-Component: OSGI-INF/signatureDisplayTypeFactory.xml,OSGI-INF/signatureEditorFactory.xml
+Service-Component: OSGI-INF/*.xml
 Export-Package: com.logilite.esignature.topaz.webui.component,
  com.logilite.esignature.topaz.webui.window
