@@ -20,6 +20,8 @@ import com.logilite.esignature.topaz.webui.window.WSignatureDialog;
 
 /**
  * Signature component
+ * 
+ * @author Sachin Bhimani @ Logilite Technologies
  */
 public class SignatureImgBox extends Panel implements EventListener<Event>
 {
