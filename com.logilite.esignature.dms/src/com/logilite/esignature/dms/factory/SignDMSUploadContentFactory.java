@@ -2,11 +2,11 @@ package com.logilite.esignature.dms.factory;
 
 import org.compiere.model.MRole;
 import org.compiere.util.Env;
-import org.idempiere.dms.DMS;
-import org.idempiere.dms.factories.IDMSUploadContent;
-import org.idempiere.dms.factories.IDMSUploadContentFactory;
-import org.idempiere.model.I_DMS_Content;
 
+import com.logilite.dms.DMS;
+import com.logilite.dms.factories.IDMSUploadContent;
+import com.logilite.dms.factories.IDMSUploadContentFactory;
+import com.logilite.dms.model.I_DMS_Content;
 import com.logilite.esignature.dms.form.WUploadContentWithSign;
 
 /**

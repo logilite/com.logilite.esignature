@@ -18,10 +18,10 @@
    </license>
 
    <requires>
-      <import plugin="org.adempiere.base" version="7.1.0" match="compatible"/>
-      <import plugin="org.adempiere.ui.zk" version="7.1.0" match="compatible"/>
+      <import plugin="org.adempiere.base" version="7.1.0" match="greaterOrEqual"/>
+      <import plugin="org.adempiere.ui.zk" version="7.1.0" match="greaterOrEqual"/>
       <import plugin="org.apache.commons.codec" version="1.6.0" match="greaterOrEqual"/>
-      <import plugin="org.adempiere.plugin.utils" version="7.1.0" match="compatible"/>
+      <import plugin="org.adempiere.plugin.utils" version="7.1.0" match="greaterOrEqual"/>
       <import plugin="zul" version="8.6.0" match="greaterOrEqual"/>
       <import plugin="zcommon" version="8.6.0" match="greaterOrEqual"/>
       <import plugin="zk" version="8.6.0" match="greaterOrEqual"/>
