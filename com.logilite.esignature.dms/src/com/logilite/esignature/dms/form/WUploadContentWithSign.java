@@ -39,16 +39,6 @@ import org.compiere.util.DisplayType;
 import org.compiere.util.Env;
 import org.compiere.util.Msg;
 import org.compiere.util.Util;
-import org.idempiere.dms.DMS;
-import org.idempiere.dms.DMS_Context_Util;
-import org.idempiere.dms.DMS_ZK_Util;
-import org.idempiere.dms.constant.DMSConstant;
-import org.idempiere.dms.form.AbstractUploadContent;
-import org.idempiere.dms.util.Utils;
-import org.idempiere.model.I_DMS_Content;
-import org.idempiere.model.MDMSAssociation;
-import org.idempiere.model.MDMSContent;
-import org.idempiere.model.MDMSContentType;
 import org.zkoss.util.media.AMedia;
 import org.zkoss.util.media.Media;
 import org.zkoss.zk.ui.WrongValueException;
@@ -59,6 +49,16 @@ import org.zkoss.zul.Cell;
 import org.zkoss.zul.Center;
 import org.zkoss.zul.South;
 
+import com.logilite.dms.DMS;
+import com.logilite.dms.DMS_Context_Util;
+import com.logilite.dms.DMS_ZK_Util;
+import com.logilite.dms.constant.DMSConstant;
+import com.logilite.dms.form.AbstractUploadContent;
+import com.logilite.dms.model.I_DMS_Content;
+import com.logilite.dms.model.MDMSAssociation;
+import com.logilite.dms.model.MDMSContent;
+import com.logilite.dms.model.MDMSContentType;
+import com.logilite.dms.util.Utils;
 import com.logilite.esignature.topaz.webui.component.SignatureImgBox;
 
 /**

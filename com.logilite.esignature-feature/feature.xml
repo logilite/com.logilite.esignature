@@ -2,7 +2,7 @@
 <feature
       id="com.logilite.esignature.feature"
       label="esignature-feature"
-      version="9.0.0.qualifier"
+      version="9.2.0.qualifier"
       provider-name="LOGILITE">
 
    <description url="http://www.example.com/description">
@@ -18,10 +18,10 @@
    </license>
 
    <requires>
-      <import plugin="org.adempiere.base" version="9.0.0" match="greaterOrEqual"/>
-      <import plugin="org.adempiere.ui.zk" version="9.0.0" match="greaterOrEqual"/>
-      <import plugin="org.apache.commons.commons-codec"/>
-      <import plugin="org.adempiere.plugin.utils" version="9.0.0" match="greaterOrEqual"/>
+      <import plugin="org.adempiere.base" version="9.2.0" match="greaterOrEqual"/>
+      <import plugin="org.adempiere.ui.zk" version="9.2.0" match="greaterOrEqual"/>
+      <import plugin="org.apache.commons.commons-codec" match="greaterOrEqual"/>
+      <import plugin="org.adempiere.plugin.utils" version="9.2.0" match="greaterOrEqual"/>
       <import plugin="zul" version="8.6.0" match="greaterOrEqual"/>
       <import plugin="zcommon" version="8.6.0" match="greaterOrEqual"/>
       <import plugin="zk" version="8.6.0" match="greaterOrEqual"/>
