@@ -69,13 +69,11 @@ public class SignatureImgBox extends Panel implements EventListener<Event>
 		appendChild(imgContainer);
 
 		btnAddUpdate = new Button();
-		btnAddUpdate.setId("AddUpdate");
 		btnAddUpdate.setTooltiptext(Msg.getMsg(Env.getCtx(), "New"));
 		btnAddUpdate.addEventListener(Events.ON_CLICK, this);
 		appendChild(btnAddUpdate);
 
 		btnClear = new Button();
-		btnClear.setId("Delete");
 		btnClear.setTooltiptext(Msg.getMsg(Env.getCtx(), "Delete"));
 		btnClear.addEventListener(Events.ON_CLICK, this);
 		appendChild(btnClear);
