@@ -2,7 +2,7 @@
 <feature
       id="com.logilite.esignature.feature"
       label="esignature-feature"
-      version="9.2.0.qualifier"
+      version="11.0.0.qualifier"
       provider-name="LOGILITE">
 
    <description url="http://www.example.com/description">
@@ -18,14 +18,15 @@
    </license>
 
    <requires>
-      <import plugin="org.adempiere.base" version="9.0.0" match="greaterOrEqual"/>
-      <import plugin="org.adempiere.ui.zk" version="9.0.0" match="greaterOrEqual"/>
-      <import plugin="org.apache.commons.commons-codec" match="greaterOrEqual"/>
-      <import plugin="org.adempiere.plugin.utils" version="9.0.0" match="greaterOrEqual"/>
-      <import plugin="zul" version="8.6.0" match="greaterOrEqual"/>
-      <import plugin="zcommon" version="8.6.0" match="greaterOrEqual"/>
-      <import plugin="zk" version="8.6.0" match="greaterOrEqual"/>
+      <import plugin="org.adempiere.base" version="11.0.0" match="greaterOrEqual"/>
+      <import plugin="org.adempiere.ui.zk" version="11.0.0" match="greaterOrEqual"/>
+      <import plugin="org.adempiere.plugin.utils" version="11.0.0" match="greaterOrEqual"/>
+      <import plugin="zul" version="9.6.0" match="greaterOrEqual"/>
+      <import plugin="zcommon" version="9.6.0" match="greaterOrEqual"/>
+      <import plugin="zk" version="9.6.0" match="greaterOrEqual"/>
+      <import plugin="org.apache.commons.commons-codec"/>
       <import plugin="org.eclipse.osgi"/>
+      <import plugin="com.logilite.dms"/>
    </requires>
 
    <plugin
@@ -41,6 +42,13 @@
          install-size="0"
          version="0.0.0"
          fragment="true"
+         unpack="false"/>
+
+   <plugin
+         id="com.logilite.esignature.dms"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
          unpack="false"/>
 
 </feature>

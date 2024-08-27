@@ -5,18 +5,27 @@
   <version>${revision}</version>
   <packaging>pom</packaging>
   <properties>
-	<revision>9.2.0-SNAPSHOT</revision>
+	<revision>11.0.0-SNAPSHOT</revision>
     <local.maven>${user.home}/.m2</local.maven>
-    <jenkins.idempiere>http://jenkins.logilite.com/job/logiliteERP_9/ws/org.idempiere.p2/target/repository/</jenkins.idempiere>
+    <tycho.version>4.0.4</tycho.version>
     <tycho.extras.version>${tycho.version}</tycho.extras.version>
     <maven.dependency.version>3.1.1</maven.dependency.version>
-    <local.idempiere>jar:file:///${local.maven}/repository/org/idempiere/org.idempiere.p2/9.2.0-SNAPSHOT/org.idempiere.p2-9.2.0-SNAPSHOT.zip!/</local.idempiere>
-    <idempiere.repo>${jenkins.idempiere}</idempiere.repo>
     <download.maven.version>1.4.1</download.maven.version>
-    <tycho.version>2.7.3</tycho.version>
-    <idempiere.repo-id>iDempiere9</idempiere.repo-id>
+    <idempiere.repo-id>iDempiere11</idempiere.repo-id>
     <maven-clean-plugin.version>maven-clean-plugin.version</maven-clean-plugin.version>
     <lifecycle.mapping.version>1.0.0</lifecycle.mapping.version>
+
+    <jenkins.idempiere>http://jenkins.logilite.com/job/logiliteERP_11/ws/org.idempiere.p2/target/repository/</jenkins.idempiere>
+    <local.idempiere>jar:file:///${local.maven}/repository/org/idempiere/org.idempiere.p2/11.0.0-SNAPSHOT/org.idempiere.p2-11.0.0-SNAPSHOT.zip!/</local.idempiere>
+    <local.idempiere.sb>file:///D:/Sachin/Work/iDempiere/LT_11/org.idempiere.p2/target/repository/</local.idempiere.sb>
+    <idempiere.repo>${local.idempiere.sb}</idempiere.repo>
+
+
+    <local.dms.sb>file:///D:/Sachin/Work/Modules/DMS/DMS-11/com.logilite.dms.p2/target/repository/</local.dms.sb>
+
+    <dms.repo>${local.dms.sb}</dms.repo>
+
+
   </properties>
   <build>
     <plugins>
@@ -86,8 +95,8 @@
                   <arch>x86_64</arch>
                 </environment>
               </environments>
-              <executionEnvironmentDefault>JavaSE-11</executionEnvironmentDefault>
-              <executionEnvironment>JavaSE-11</executionEnvironment>
+              <executionEnvironmentDefault>JavaSE-17</executionEnvironmentDefault>
+              <executionEnvironment>JavaSE-17</executionEnvironment>
             </configuration>
           </plugin>
         </plugins>
@@ -96,6 +105,11 @@
         <repository>
           <id>${idempiere.repo-id}</id>
           <url>${idempiere.repo}</url>
+          <layout>p2</layout>
+        </repository>
+      	<repository>
+          <id>logilite-dms</id>
+          <url>${dms.repo}</url>
           <layout>p2</layout>
         </repository>
       </repositories>

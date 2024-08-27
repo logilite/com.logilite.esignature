@@ -11,6 +11,6 @@
     <module>com.logilite.esignature.topaztheme</module>
     <module>com.logilite.esignature.p2</module>
 <!--  Use below plugin for DMS use only -->
-<!--<module>com.logilite.esignature.dms</module> -->
+	<module>com.logilite.esignature.dms</module>
   </modules>
 </project>
